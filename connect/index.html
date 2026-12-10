@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+  <title>Daywell Coach Friend Invitation</title>
+  <style>
+    html { color-scheme: light; background: #f7f8f1; color: #1b2c21; font: 17px/1.6 system-ui, sans-serif; }
+    main { max-width: 32rem; margin: 0 auto; padding: 12vh 1.5rem 2rem; }
+    h1 { font: 2.8rem/1.1 Georgia, serif; letter-spacing: -.035em; }
+    a { color: #294f37; text-underline-offset: .2em; }
+    .primary { display: inline-block; border-radius: .65rem; padding: .65rem 1rem; background: #294f37; color: white; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Connect in Daywell Coach</h1>
+    <p id="invalid">Open the full invitation link your friend sent you.</p>
+    <section id="invite" hidden>
+      <p>Open Daywell on your Android phone and confirm the connection.</p>
+      <p><a class="primary" id="open">Open Daywell</a></p>
+      <p>If your browser leaves this page open, paste the invitation link into <strong>Friends</strong> in Daywell.</p>
+      <p>New to Daywell? <a href="https://play.google.com/apps/testing/ai.placeholder.coach">Join the Google Play test</a> with an invited account, install Daywell, then return to this link.</p>
+    </section>
+  </main>
+  <script>
+    const token = location.hash.slice(1);
+    if (/^[A-Za-z0-9_-]{43}$/.test(token)) {
+      document.getElementById('open').href =
+        'intent://friends/invite/' + token + '#Intent;scheme=daywellcoach;package=ai.placeholder.coach;end';
+      document.getElementById('invalid').hidden = true;
+      document.getElementById('invite').hidden = false;
+    }
+  </script>
+</body>
+</html>
